@@ -1,0 +1,210 @@
+/* ==========================================================
+   기본 설정: 전체 폰트, 여백 제거, 배경 스타일
+   ========================================================== */
+
+/* 웹폰트 적용(하이틴 감성의 곡선 느낌) */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Poppins:wght@300;400;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    /* ▼▼▼ 전체 배경 그라데이션 — 색상 바꾸고 싶으면 아래 수정 ▼▼▼ */
+    background: linear-gradient(
+        135deg,
+        #ffd6e9,   /* 연핑크 */
+        #ff9ac8,   /* 진한 핫핑크 */
+        #ffe6f7    /* 진주빛 펄 느낌 */
+    );
+
+    /* glitter 효과를 주기 위한 패턴 텍스처 넣고 싶으면 아래의 URL 수정 */
+    background-image: url('images/glitter.png'); /* 직접 glitter 텍스처 추가 가능 */
+    background-repeat: repeat;
+
+    font-family: "Poppins", sans-serif;
+    color: #444;
+    padding-bottom: 60px;
+}
+
+
+
+/* ==========================================================
+   헤더 영역
+   ========================================================== */
+
+.main-header {
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.main-header h1 {
+    font-family: "Playfair Display", serif;
+    font-size: 3rem;
+
+    /* ▼ 네온 느낌의 텍스트 그림자 — 색상 & 강도 조절 가능 ▼ */
+    text-shadow: 
+        0 0 8px #ff9ac8,
+        0 0 12px #ff7abc,
+        0 0 20px #ffffff;
+}
+
+.main-header .subtitle {
+    margin-top: 10px;
+    font-size: 1.2rem;
+    color: #ffe3f3;
+}
+
+
+
+/* ==========================================================
+   노래 카드(song-card)
+   ========================================================== */
+
+.song-card {
+    width: 90%;
+    max-width: 700px;
+    margin: 40px auto;
+    padding: 25px;
+
+    /* ▼ 카드 배경의 핑크 반투명 색상 — 변경 가능 ▼ */
+    background: rgba(255, 182, 193, 0.35);
+
+    /* 둥근 모서리 정도 — 더 둥글게 하고 싶으면 숫자 증가 */
+    border-radius: 20px;
+
+    /* 부드러운 그림자 — 색상/세기 조절 가능 */
+    box-shadow: 0 0 15px rgba(255, 150, 180, 0.5);
+
+    backdrop-filter: blur(3px); /* 배경 흐림 효과 */
+}
+
+.song-card h2 {
+    text-align: center;
+    font-family: "Playfair Display", serif;
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+
+    /* 텍스트 강조용 그림자 */
+    text-shadow: 
+        0 0 4px #ffb6d4,
+        0 0 6px #ff9fcb;
+}
+
+
+
+/* ==========================================================
+   썸네일 이미지
+   ========================================================== */
+
+.thumbnail {
+    display: block;
+    width: 100%;
+    border-radius: 15px;
+
+    /* 그림자 조절 가능 */
+    box-shadow: 0 4px 12px rgba(255, 130, 160, 0.45);
+
+    margin-bottom: 20px;
+}
+
+
+
+/* ==========================================================
+   유튜브 영상 영역(반응형)
+   ========================================================== */
+
+.video-container {
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%; /* 16:9 비율 유지 */
+    margin-bottom: 20px;
+}
+
+.video-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+
+
+/* ==========================================================
+   노래 설명 텍스트
+   ========================================================== */
+
+.song-desc {
+    margin: 15px 0;
+    line-height: 1.6;
+    color: #663f52; /* 글자색 — 더 진하게/연하게 조정 가능 */
+    font-size: 1rem;
+}
+
+
+
+/* ==========================================================
+   노래 들으러 가기 버튼
+   ========================================================== */
+
+.listen-button {
+    display: block;
+    width: 60%;
+    max-width: 250px;
+    text-align: center;
+    margin: 20px auto;
+    padding: 12px 18px;
+
+    /* ▼ 버튼 그라데이션 색상 — 바꾸고 싶으면 아래 수정 ▼ */
+    background: radial-gradient(circle at top, #ffb6e6, #ff7bc4);
+
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 30px;
+
+    /* 버튼 외곽 glow 효과 */
+    box-shadow: 0 0 10px #ff9ad7;
+
+    transition: transform 0.2s ease;
+}
+
+/* 버튼 hover 시 살짝 커지는 효과 */
+.listen-button:hover {
+    transform: scale(1.07);
+}
+
+
+
+/* ==========================================================
+   하단 정보 섹션
+   ========================================================== */
+
+.info-section {
+    text-align: center;
+    margin-top: 50px;
+    padding: 30px;
+
+    /* 아래 배경 수정 가능 */
+    background: rgba(255, 230, 240, 0.4);
+    backdrop-filter: blur(3px);
+}
+
+.info-section h3 {
+    font-family: "Playfair Display", serif;
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+}
+
+.info-section ul {
+    list-style: none;
+}
+
+.info-section li {
+    font-size: 1rem;
+    padding: 5px 0;
+}
